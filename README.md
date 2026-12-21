@@ -75,7 +75,7 @@ All four CLI steps (`apply`, `status`, `revert`, post-revert `status`) exited 0,
 
 ## Live client A/B dogfood (Stillness build 3869583, 37+ h session)
 
-Measured with `ghost-patcher.exe` applying the hardened `v0.1.1` overlay (Fixes 1, 4, 6, 8, and 9) in memory on a 37+ hour Stillness session with windows closed (60 s non-blocking `py-spy` at 100 Hz + 30 s DXGI Present before vs after, then reverted live):
+Measured as one consecutive A/B pair with `ghost-patcher.exe` applying the hardened `v0.1.1` overlay (Fixes 1, 4, 6, 8a, and 9) in memory on a 37+ hour Stillness session with windows closed (one 60 s non-blocking `py-spy` at 100 Hz + one 30 s DXGI Present before vs after, then reverted live; Fix 9's `SpringDampedState` guard alone healed the live `NaN` spring because `signals.Signal` captures widget handlers at connect time):
 - `apply` elapsed: 215 ms total (39 ms on main thread); `revert` elapsed: 38.8 ms (`remaining: []`, `status: active: []`, zero crashes).
 - Live FPS (30 s DXGI Present): 17.0 FPS -> 24.8 FPS (+45.9%).
 - Frame time mean / p50 / p95 / p99 / max: 58.97 / 48.85 / 100.21 / 161.00 / 298.10 ms -> 40.30 / 35.58 / 64.81 / 81.33 / 156.24 ms (-31.7% mean, -49.5% p99).
