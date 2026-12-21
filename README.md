@@ -73,6 +73,15 @@ Tested end-to-end on Windows against the game's own offline `python312.dll` + re
 
 All four CLI steps (`apply`, `status`, `revert`, post-revert `status`) exited 0, all 50 shown rows matched before and after, `ghost_patcher_hook.dll` unloaded cleanly via `FreeLibrary`, and the process exited cleanly with zero crashes.
 
+## Live client A/B dogfood (Stillness build 3869583, 37+ h session)
+
+Measured with `ghost-patcher.exe` applying the hardened `v0.1.1` overlay (Fixes 1, 4, 6, 8, and 9) in memory on a 37+ hour Stillness session with windows closed (60 s non-blocking `py-spy` at 100 Hz + 30 s DXGI Present before vs after, then reverted live):
+- `apply` elapsed: 215 ms total (39 ms on main thread); `revert` elapsed: 38.8 ms (`remaining: []`, `status: active: []`, zero crashes).
+- Live FPS (30 s DXGI Present): 17.0 FPS -> 24.8 FPS (+45.9%).
+- Frame time mean / p50 / p95 / p99 / max: 58.97 / 48.85 / 100.21 / 161.00 / 298.10 ms -> 40.30 / 35.58 / 64.81 / 81.33 / 156.24 ms (-31.7% mean, -49.5% p99).
+- Stalls > 100 ms in 30 s: 27 / 520 frames (5.2%) -> 1 / 760 frames (0.13%, -97.5% rate).
+- `SpringDamped` CPU (`py-spy`): 19.13% (559/2,922) -> 1.05% (25/2,376); `AttitudeAxis` NaN / Sentry spam: 14.44% -> 0.25%.
+
 ## Build from source
 
 Requires Rust with the `x86_64-pc-windows-gnu` (or `x86_64-pc-windows-msvc`) target:
