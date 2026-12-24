@@ -5,7 +5,7 @@ use std::fs;
 use std::path::Path;
 
 pub const DEFAULT_MANIFEST_URL: &str =
-    "https://github.com/wakamex/ghost-bug/releases/download/v0.2.3/manifest.json";
+    "https://github.com/wakamex/ghost-bug/releases/download/v0.2.4/manifest.json";
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct PatchManifest {
